@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CMSM - Socio-Medical Mutual Fund</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="animated-bg">
+        <div class="gradient-sphere sphere-1"></div>
+        <div class="gradient-sphere sphere-2"></div>
+        <div class="gradient-sphere sphere-3"></div>
+        <div class="floating-particles" id="particles"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-heartbeat"></i>
+                </div>
+                <span class="logo-text">CMSM</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#plans">Plans</a></li>
+                <li><a href="#map">Network</a></li>
+                <li><a href="#calculator">Calculator</a></li>
+                <li><a href="#about">About</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="btn-glass" onclick="openDashboard()">
+                    <i class="fas fa-user"></i>
+                    My Dashboard
+                </button>
+                <button class="btn-primary" onclick="openLoginModal()">
+                    <i class="fas fa-sign-in-alt"></i>
+                    Login
+                </button>
+            </div>
+            <div class="hamburger" onclick="toggleMobileMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fas fa-shield-alt"></i>
+                <span>#1 Mutual Fund in Lebanon</span>
+            </div>
+            <h1 class="hero-title">
+                Your Health, <br>
+                <span class="gradient-text">Our Priority</span>
+            </h1>
+            <p class="hero-subtitle">
+                Join over 90,000 members who trust CMSM for comprehensive healthcare coverage. 
+                Experience premium medical protection with our innovative plans.
+            </p>
+            <div class="hero-cta">
+                <button class="btn-primary btn-large" onclick="scrollToSection('plans')">
+                    <span>Explore Plans</span>
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+                <button class="btn-glass btn-large" onclick="scrollToSection('calculator')">
+                    <i class="fas fa-calculator"></i>
+                    <span>Calculate Premium</span>
+                </button>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-card">
+                    <div class="stat-number" data-count="90000">0</div>
+                    <div class="stat-label">Members</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" data-count="500">0</div>
+                    <div class="stat-label">Providers</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" data-count="32">0</div>
+                    <div class="stat-label">Years</div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="floating-card card-1">
+                <i class="fas fa-hospital"></i>
+                <span>Hospital Coverage</span>
+            </div>
+            <div class="floating-card card-2">
+                <i class="fas fa-plane"></i>
+                <span>Travel Insurance</span>
+            </div>
+            <div class="floating-card card-3">
+                <i class="fas fa-baby"></i>
+                <span>Family Plans</span>
+            </div>
+            <div class="hero-3d-element">
+                <div class="shield-3d">
+                    <div class="shield-face front">
+                        <i class="fas fa-plus"></i>
+                    </div>
+                    <div class="shield-face back"></div>
+                    <div class="shield-face left"></div>
+                    <div class="shield-face right"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Insurance Plans Section -->
+    <section id="plans" class="plans-section">
+        <div class="section-header">
+            <span class="section-badge">Coverage Options</span>
+            <h2 class="section-title">Choose Your <span class="gradient-text">Perfect Plan</span></h2>
+            <p class="section-subtitle">Select your age group and discover tailored insurance options</p>
+        </div>
+
+        <!-- Age Group Selector -->
+        <div class="age-selector">
+            <h3>Select Your Age Group</h3>
+            <div class="age-groups">
+                <button class="age-btn" data-age="0-5" onclick="selectAge(this)">
+                    <i class="fas fa-baby"></i>
+                    <span>0-5 years</span>
+                    <small>Infant Care</small>
+                </button>
+                <button class="age-btn" data-age="6-18" onclick="selectAge(this)">
+                    <i class="fas fa-child"></i>
+                    <span>6-18 years</span>
+                    <small>Youth Plan</small>
+                </button>
+                <button class="age-btn" data-age="19-25" onclick="selectAge(this)">
+                    <i class="fas fa-user-graduate"></i>
+                    <span>19-25 years</span>
+                    <small>Young Adult</small>
+                </button>
+                <button class="age-btn active" data-age="26-40" onclick="selectAge(this)">
+                    <i class="fas fa-user"></i>
+                    <span>26-40 years</span>
+                    <small>Adult Plan</small>
+                </button>
+                <button class="age-btn" data-age="41-55" onclick="selectAge(this)">
+                    <i class="fas fa-user-tie"></i>
+                    <span>41-55 years</span>
+                    <small>Mid-Life</small>
+                </button>
+                <button class="age-btn" data-age="56-64" onclick="selectAge(this)">
+                    <i class="fas fa-user-friends"></i>
+                    <span>56-64 years</span>
+                    <small>Pre-Senior</small>
+                </button>
+                <button class="age-btn" data-age="65-75" onclick="selectAge(this)">
+                    <i class="fas fa-user-clock"></i>
+                    <span>65-75 years</span>
+                    <small>Senior Plan</small>
+                </button>
+                <button class="age-btn" data-age="76-85" onclick="selectAge(this)">
+                    <i class="fas fa-heart"></i>
+                    <span>76-85 years</span>
+                    <small>Golden Care</small>
+                </button>
+            </div>
+        </div>
+
+        <!-- Plan Cards -->
+        <div class="plans-container">
+            <div class="plan-card plan-mut">
+                <div class="plan-badge">Most Popular</div>
+                <div class="plan-header">
+                    <div class="plan-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Class MUT</h3>
+                    <p class="plan-tagline">Essential Coverage</p>
+                </div>
+                <div class="plan-price">
+                    <span class="currency">$</span>
+                    <span class="amount" id="mut-price">450</span>
+                    <span class="period">/year</span>
+                </div>
+                <ul class="plan-features">
+                    <li><i class="fas fa-check"></i> Hospital coverage up to $50,000</li>
+                    <li><i class="fas fa-check"></i> Ambulatory care included</li>
+                    <li><i class="fas fa-check"></i> Travel coverage (31 days)</li>
+                    <li><i class="fas fa-check"></i> Free newborn coverage</li>
+                    <li><i class="fas fa-check"></i> Family assistance</li>
+                    <li><i class="fas fa-check"></i> Scholarship for children</li>
+                    <li class="disabled"><i class="fas fa-times"></i> Premium hospital rooms</li>
+                    <li class="disabled"><i class="fas fa-times"></i> Dental coverage</li>
+                </ul>
+                <button class="btn-plan" onclick="selectPlan('MUT')">
+                    Choose Plan
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+
+            <div class="plan-card plan-a featured">
+                <div class="plan-badge premium">Recommended</div>
+                <div class="plan-header">
+                    <div class="plan-icon premium">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <h3>Class A</h3>
+                    <p class="plan-tagline">Premium Protection</p>
+                </div>
+                <div class="plan-price">
+                    <span class="currency">$</span>
+                    <span class="amount" id="a-price">850</span>
+                    <span class="period">/year</span>
+                </div>
+                <ul class="plan-features">
+                    <li><i class="fas fa-check"></i> Hospital coverage up to $100,000</li>
+                    <li><i class="fas fa-check"></i> Full ambulatory care</li>
+                    <li><i class="fas fa-check"></i> Extended travel (60 days)</li>
+                    <li><i class="fas fa-check"></i> Free newborn coverage</li>
+                    <li><i class="fas fa-check"></i> Family assistance</li>
+                    <li><i class="fas fa-check"></i> Full scholarship benefits</li>
+                    <li><i class="fas fa-check"></i> Premium hospital rooms</li>
+                    <li><i class="fas fa-check"></i> Dental coverage included</li>
+                </ul>
+                <button class="btn-plan premium" onclick="selectPlan('A')">
+                    Choose Plan
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section id="map" class="map-section">
+        <div class="section-header">
+            <span class="section-badge">Our Network</span>
+            <h2 class="section-title">Find <span class="gradient-text">Healthcare Providers</span></h2>
+            <p class="section-subtitle">Access our extensive network of hospitals and clinics across Lebanon</p>
+        </div>
+        <div class="map-container">
+            <div class="map-sidebar">
+                <div class="sidebar-header">
+                    <h3><i class="fas fa-hospital"></i> Providers</h3>
+                    <div class="filter-buttons">
+                        <button class="filter-btn active" onclick="filterProviders('all')">All</button>
+                        <button class="filter-btn" onclick="filterProviders('hospital')">Hospitals</button>
+                        <button class="filter-btn" onclick="filterProviders('clinic')">Clinics</button>
+                    </div>
+                </div>
+                <div class="providers-list" id="providers-list">
+                    <!-- Populated by JavaScript -->
+                </div>
+            </div>
+            <div id="lebanon-map" class="lebanon-map"></div>
+        </div>
+    </section>
+
+    <!-- Calculator Section -->
+    <section id="calculator" class="calculator-section">
+        <div class="section-header">
+            <span class="section-badge">Premium Calculator</span>
+            <h2 class="section-title">Calculate Your <span class="gradient-text">Insurance Cost</span></h2>
+            <p class="section-subtitle">Get an instant quote based on your needs</p>
+        </div>
+        <div class="calculator-container">
+            <div class="calculator-form">
+                <div class="form-group">
+                    <label><i class="fas fa-users"></i> Subscription Type</label>
+                    <div class="toggle-group">
+                        <button class="toggle-btn active" data-value="single" onclick="toggleSubscription(this)">
+                            <i class="fas fa-user"></i> Single
+                        </button>
+                        <button class="toggle-btn" data-value="family" onclick="toggleSubscription(this)">
+                            <i class="fas fa-users"></i> Family
+                        </button>
+                    </div>
+                </div>
+                <div class="form-group" id="family-members-group" style="display: none;">
+                    <label><i class="fas fa-user-plus"></i> Number of Family Members</label>
+                    <input type="number" id="family-members" min="2" max="10" value="2" onchange="calculatePremium()">
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-birthday-cake"></i> Age of Primary Member</label>
+                    <select id="calc-age" onchange="calculatePremium()">
+                        <option value="0-5">0-5 years</option>
+                        <option value="6-18">6-18 years</option>
+                        <option value="19-25">19-25 years</option>
+                        <option value="26-40" selected>26-40 years</option>
+                        <option value="41-55">41-55 years</option>
+                        <option value="56-64">56-64 years</option>
+                        <option value="65-75">65-75 years</option>
+                        <option value="76-85">76-85 years</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-medal"></i> Plan Class</label>
+                    <div class="toggle-group">
+                        <button class="toggle-btn active" data-value="MUT" onclick="toggleClass(this)">
+                            Class MUT
+                        </button>
+                        <button class="toggle-btn" data-value="A" onclick="toggleClass(this)">
+                            Class A
+                        </button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-plus-circle"></i> Add-ons</label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="addon-dental" onchange="calculatePremium()">
+                            <span class="checkmark"></span>
+                            Dental Coverage (+$75/year)
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="addon-vision" onchange="calculatePremium()">
+                            <span class="checkmark"></span>
+                            Vision Care (+$50/year)
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="addon-travel" onchange="calculatePremium()">
+                            <span class="checkmark"></span>
+                            Extended Travel (+$100/year)
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <div class="calculator-result">
+                <div class="result-card">
+                    <div class="result-header">
+                        <i class="fas fa-calculator"></i>
+                        <h3>Your Premium</h3>
+                    </div>
+                    <div class="result-amount">
+                        <span class="currency">$</span>
+                        <span class="amount" id="total-premium">450</span>
+                        <span class="period">/year</span>
+                    </div>
+                    <div class="result-breakdown" id="result-breakdown">
+                        <div class="breakdown-item">
+                            <span>Base Premium</span>
+                            <span>$450</span>
+                        </div>
+                    </div>
+                    <div class="monthly-option">
+                        <p>Or pay monthly:</p>
+                        <span class="monthly-amount">$<span id="monthly-premium">37.50</span>/month</span>
+                        <small>0% interest • 8 installments</small>
+                    </div>
+                    <button class="btn-primary btn-full" onclick="openEnrollModal()">
+                        <span>Enroll Now</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="section-header">
+            <span class="section-badge">About Us</span>
+            <h2 class="section-title">Why Choose <span class="gradient-text">CMSM</span></h2>
+            <p class="section-subtitle">Trusted healthcare coverage since 1992</p>
+        </div>
+        <div class="benefits-grid">
+            <div class="benefit-card">
+                <div class="benefit-icon">
+                    <i class="fas fa-hand-holding-heart"></i>
+                </div>
+                <h3>Non-Profit Organization</h3>
+                <p>We reinvest in our members, not shareholders. Your premiums go directly to your care.</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">
+                    <i class="fas fa-baby-carriage"></i>
+                </div>
+                <h3>Free Newborn Coverage</h3>
+                <p>Babies born under CMSM are covered from day 0 until the parent's membership expires.</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">
+                    <i class="fas fa-ring"></i>
+                </div>
+                <h3>Marriage Gift</h3>
+                <p>Get a free policy for your spouse when you get married during your membership.</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <h3>Scholarship Benefits</h3>
+                <p>Educational support for children aged 4-17, starting from the second year.</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">
+                    <i class="fas fa-plane-departure"></i>
+                </div>
+                <h3>Travel Coverage</h3>
+                <p>Built-in travel insurance for up to 31 consecutive days abroad.</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">
+                    <i class="fas fa-credit-card"></i>
+                </div>
+                <h3>Flexible Payments</h3>
+                <p>Split your premium into 8 monthly payments with zero interest.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Modal -->
+    <div class="modal-overlay" id="dashboard-modal">
+        <div class="modal dashboard-modal">
+            <button class="modal-close" onclick="closeDashboard()">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="dashboard-container">
+                <div class="dashboard-sidebar">
+                    <div class="user-profile">
+                        <div class="avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <h3 id="user-name">John Doe</h3>
+                        <p id="user-member-id">Member ID: CMSM-2024-001234</p>
+                    </div>
+                    <nav class="dashboard-nav">
+                        <a href="#" class="active" onclick="showDashboardTab('overview')">
+                            <i class="fas fa-home"></i> Overview
+                        </a>
+                        <a href="#" onclick="showDashboardTab('policy')">
+                            <i class="fas fa-file-contract"></i> My Policy
+                        </a>
+                        <a href="#" onclick="showDashboardTab('claims')">
+                            <i class="fas fa-file-medical"></i> Claims
+                        </a>
+                        <a href="#" onclick="showDashboardTab('documents')">
+                            <i class="fas fa-folder"></i> Documents
+                        </a>
+                        <a href="#" onclick="showDashboardTab('settings')">
+                            <i class="fas fa-cog"></i> Settings
+                        </a>
+                    </nav>
+                </div>
+                <div class="dashboard-content">
+                    <!-- Overview Tab -->
+                    <div class="dashboard-tab active" id="tab-overview">
+                        <h2>Welcome Back, <span class="gradient-text">John</span></h2>
+                        <div class="overview-cards">
+                            <div class="overview-card policy-status">
+                                <div class="card-icon">
+                                    <i class="fas fa-shield-alt"></i>
+                                </div>
+                                <div class="card-content">
+                                    <h4>Policy Status</h4>
+                                    <span class="status active">Active</span>
+                                </div>
+                            </div>
+                            <div class="overview-card expiry-date">
+                                <div class="card-icon">
+                                    <i class="fas fa-calendar"></i>
+                                </div>
+                                <div class="card-content">
+                                    <h4>Expiry Date</h4>
+                                    <span class="date">December 31, 2026</span>
+                                    <div class="progress-bar">
+                                        <div class="progress" style="width: 75%"></div>
+                                    </div>
+                                    <small>275 days remaining</small>
+                                </div>
+                            </div>
+                            <div class="overview-card coverage-used">
+                                <div class="card-icon">
+                                    <i class="fas fa-chart-pie"></i>
+                                </div>
+                                <div class="card-content">
+                                    <h4>Coverage Used</h4>
+                                    <span class="amount">$2,450 / $100,000</span>
+                                    <div class="progress-bar">
+                                        <div class="progress" style="width: 2.45%"></div>
+                                    </div>
+                                    <small>2.45% utilized</small>
+                                </div>
+                            </div>
+                            <div class="overview-card pending-claims">
+                                <div class="card-icon">
+                                    <i class="fas fa-hourglass-half"></i>
+                                </div>
+                                <div class="card-content">
+                                    <h4>Pending Claims</h4>
+                                    <span class="count">2</span>
+                                    <small>Under review</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="recent-activity">
+                            <h3><i class="fas fa-history"></i> Recent Activity</h3>
+                            <div class="activity-list">
+                                <div class="activity-item">
+                                    <div class="activity-icon success">
+                                        <i class="fas fa-check"></i>
+                                    </div>
+                                    <div class="activity-details">
+                                        <p>Claim #CL-2024-0567 approved</p>
+                                        <small>January 15, 2026</small>
+                                    </div>
+                                    <span class="activity-amount">+$350</span>
+                                </div>
+                                <div class="activity-item">
+                                    <div class="activity-icon pending">
+                                        <i class="fas fa-clock"></i>
+                                    </div>
+                                    <div class="activity-details">
+                                        <p>Claim #CL-2024-0589 submitted</p>
+                                        <small>January 20, 2026</small>
+                                    </div>
+                                    <span class="activity-amount">$125</span>
+                                </div>
+                                <div class="activity-item">
+                                    <div class="activity-icon info">
+                                        <i class="fas fa-file"></i>
+                                    </div>
+                                    <div class="activity-details">
+                                        <p>Policy document downloaded</p>
+                                        <small>January 10, 2026</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Policy Tab -->
+                    <div class="dashboard-tab" id="tab-policy">
+                        <h2>My <span class="gradient-text">Policy Details</span></h2>
+                        <div class="policy-details">
+                            <div class="policy-card main">
+                                <div class="policy-header">
+                                    <div class="policy-badge">Class A</div>
+                                    <h3>Premium Health Plan</h3>
+                                </div>
+                                <div class="policy-info-grid">
+                                    <div class="info-item">
+                                        <label>Policy Number</label>
+                                        <span>CMSM-POL-2024-001234</span>
+                                    </div>
+                                    <div class="info-item">
+                                        <label>Member Since</label>
+                                        <span>January 1, 2020</span>
+                                    </div>
+                                    <div class="info-item">
+                                        <label>Coverage Period</label>
+                                        <span>Jan 1, 2026 - Dec 31, 2026</span>
+                                    </div>
+                                    <div class="info-item">
+                                        <label>Annual Premium</label>
+                                        <span>$850</span>
+                                    </div>
+                                    <div class="info-item">
+                                        <label>Hospital Limit</label>
+                                        <span>$100,000</span>
+                                    </div>
+                                    <div class="info-item">
+                                        <label>Ambulatory Limit</label>
+                                        <span>$5,000</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="coverage-breakdown">
+                                <h3><i class="fas fa-list-check"></i> Coverage Breakdown</h3>
+                                <div class="coverage-items">
+                                    <div class="coverage-item">
+                                        <i class="fas fa-hospital"></i>
+                                        <span>Hospitalization</span>
+                                        <span class="limit">$100,000</span>
+                                    </div>
+                                    <div class="coverage-item">
+                                        <i class="fas fa-stethoscope"></i>
+                                        <span>Ambulatory Care</span>
+                                        <span class="limit">$5,000</span>
+                                    </div>
+                                    <div class="coverage-item">
+                                        <i class="fas fa-tooth"></i>
+                                        <span>Dental</span>
+                                        <span class="limit">$1,500</span>
+                                    </div>
+                                    <div class="coverage-item">
+                                        <i class="fas fa-eye"></i>
+                                        <span>Vision</span>
+                                        <span class="limit">$500</span>
+                                    </div>
+                                    <div class="coverage-item">
+                                        <i class="fas fa-plane"></i>
+                                        <span>Travel Insurance</span>
+                                        <span class="limit">60 days</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Claims Tab -->
+                    <div class="dashboard-tab" id="tab-claims">
+                        <h2>My <span class="gradient-text">Claims</span></h2>
+                        <button class="btn-primary" onclick="openClaimModal()">
+                            <i class="fas fa-plus"></i> Submit New Claim
+                        </button>
+                        <div class="claims-table">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Claim ID</th>
+                                        <th>Date</th>
+                                        <th>Type</th>
+                                        <th>Amount</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>CL-2024-0589</td>
+                                        <td>Jan 20, 2026</td>
+                                        <td>Ambulatory</td>
+                                        <td>$125</td>
+                                        <td><span class="status pending">Pending</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>CL-2024-0567</td>
+                                        <td>Jan 15, 2026</td>
+                                        <td>Hospital</td>
+                                        <td>$350</td>
+                                        <td><span class="status approved">Approved</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>CL-2024-0534</td>
+                                        <td>Dec 28, 2025</td>
+                                        <td>Dental</td>
+                                        <td>$200</td>
+                                        <td><span class="status approved">Approved</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <!-- Documents Tab -->
+                    <div class="dashboard-tab" id="tab-documents">
+                        <h2>My <span class="gradient-text">Documents</span></h2>
+                        <div class="documents-grid">
+                            <div class="document-card">
+                                <i class="fas fa-file-pdf"></i>
+                                <h4>Insurance Card</h4>
+                                <p>Digital copy of your membership card</p>
+                                <button class="btn-glass btn-small">
+                                    <i class="fas fa-download"></i> Download
+                                </button>
+                            </div>
+                            <div class="document-card">
+                                <i class="fas fa-file-contract"></i>
+                                <h4>Policy Document</h4>
+                                <p>Full terms and conditions</p>
+                                <button class="btn-glass btn-small">
+                                    <i class="fas fa-download"></i> Download
+                                </button>
+                            </div>
+                            <div class="document-card">
+                                <i class="fas fa-file-invoice"></i>
+                                <h4>Payment Receipt</h4>
+                                <p>2026 Annual Premium</p>
+                                <button class="btn-glass btn-small">
+                                    <i class="fas fa-download"></i> Download
+                                </button>
+                            </div>
+                            <div class="document-card">
+                                <i class="fas fa-file-medical"></i>
+                                <h4>Claim Forms</h4>
+                                <p>Blank claim submission forms</p>
+                                <button class="btn-glass btn-small">
+                                    <i class="fas fa-download"></i> Download
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Settings Tab -->
+                    <div class="dashboard-tab" id="tab-settings">
+                        <h2>Account <span class="gradient-text">Settings</span></h2>
+                        <div class="settings-form">
+                            <div class="settings-section">
+                                <h3><i class="fas fa-user"></i> Personal Information</h3>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Full Name</label>
+                                        <input type="text" value="John Doe">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Email</label>
+                                        <input type="email" value="john.doe@email.com">
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Phone</label>
+                                        <input type="tel" value="+961 71 123 456">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Date of Birth</label>
+                                        <input type="date" value="1990-05-15">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="settings-section">
+                                <h3><i class="fas fa-bell"></i> Notifications</h3>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" checked>
+                                    <span class="checkmark"></span>
+                                    Email notifications for claims
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" checked>
+                                    <span class="checkmark"></span>
+                                    Renewal reminders
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox">
+                                    <span class="checkmark"></span>
+                                    Promotional offers
+                                </label>
+                            </div>
+                            <button class="btn-primary">
+                                <i class="fas fa-save"></i> Save Changes
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal-overlay" id="login-modal">
+        <div class="modal login-modal">
+            <button class="modal-close" onclick="closeLoginModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="login-container">
+                <div class="login-header">
+                    <div class="login-logo">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <h2>Welcome Back</h2>
+                    <p>Sign in to access your dashboard</p>
+                </div>
+                <form class="login-form" onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label><i class="fas fa-user"></i> Member ID or Email</label>
+                        <input type="text" id="login-email" placeholder="Enter your member ID or email" required>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-lock"></i> Password</label>
+                        <input type="password" id="login-password" placeholder="Enter your password" required>
+                    </div>
+                    <div class="form-options">
+                        <label class="checkbox-label">
+                            <input type="checkbox">
+                            <span class="checkmark"></span>
+                            Remember me
+                        </label>
+                        <a href="#" class="forgot-link">Forgot password?</a>
+                    </div>
+                    <button type="submit" class="btn-primary btn-full">
+                        <span>Sign In</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </form>
+                <div class="login-footer">
+                    <p>Don't have an account? <a href="#" onclick="closeLoginModal(); scrollToSection('plans');">Get Started</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Enrollment Modal -->
+    <div class="modal-overlay" id="enroll-modal">
+        <div class="modal enroll-modal">
+            <button class="modal-close" onclick="closeEnrollModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="enroll-container">
+                <div class="enroll-header">
+                    <h2>Complete Your <span class="gradient-text">Enrollment</span></h2>
+                    <p>Just a few more steps to get covered</p>
+                </div>
+                <div class="enroll-steps">
+                    <div class="step active">
+                        <div class="step-number">1</div>
+                        <span>Personal Info</span>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <span>Coverage</span>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <span>Payment</span>
+                    </div>
+                </div>
+                <form class="enroll-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>First Name</label>
+                            <input type="text" required placeholder="Enter first name">
+                        </div>
+                        <div class="form-group">
+                            <label>Last Name</label>
+                            <input type="text" required placeholder="Enter last name">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" required placeholder="Enter email">
+                        </div>
+                        <div class="form-group">
+                            <label>Phone</label>
+                            <input type="tel" required placeholder="+961 XX XXX XXX">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Date of Birth</label>
+                            <input type="date" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Gender</label>
+                            <select required>
+                                <option value="">Select gender</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary btn-full">
+                        <span>Continue</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chatbot -->
+    <div class="chatbot-container" id="chatbot">
+        <div class="chatbot-button" onclick="toggleChatbot()">
+            <i class="fas fa-comments"></i>
+            <span class="chat-badge">1</span>
+        </div>
+        <div class="chatbot-window" id="chatbot-window">
+            <div class="chatbot-header">
+                <div class="chatbot-avatar">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div class="chatbot-info">
+                    <h4>CMSM Assistant</h4>
+                    <span class="online-status"><i class="fas fa-circle"></i> Online</span>
+                </div>
+                <button class="chatbot-close" onclick="toggleChatbot()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="chatbot-messages" id="chatbot-messages">
+                <div class="message bot">
+                    <div class="message-avatar">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="message-content">
+                        <p>Hello! 👋 I'm your CMSM Insurance Assistant. How can I help you today?</p>
+                        <span class="message-time">Just now</span>
+                    </div>
+                </div>
+                <div class="quick-replies" id="quick-replies">
+                    <button onclick="sendQuickReply('What plans do you offer?')">What plans do you offer?</button>
+                    <button onclick="sendQuickReply('What is Class A vs Class MUT?')">Class A vs Class MUT?</button>
+                    <button onclick="sendQuickReply('How much does insurance cost?')">How much does it cost?</button>
+                    <button onclick="sendQuickReply('What does the insurance cover?')">What does it cover?</button>
+                    <button onclick="sendQuickReply('How do I enroll?')">How do I enroll?</button>
+                </div>
+            </div>
+            <div class="chatbot-input">
+                <input type="text" id="chat-input" placeholder="Type your question..." onkeypress="handleChatKeypress(event)">
+                <button onclick="sendMessage()">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <div class="logo-icon">
+                            <i class="fas fa-heartbeat"></i>
+                        </div>
+                        <span class="logo-text">CMSM</span>
+                    </div>
+                    <p>Socio-Medical Mutual Fund was founded in 1992 as a non-profit organization to provide healthcare coverage and protect its adherents against all medical risks.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>Quick Links</h4>
+                        <a href="#home">Home</a>
+                        <a href="#plans">Plans</a>
+                        <a href="#map">Network</a>
+                        <a href="#calculator">Calculator</a>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Resources</h4>
+                        <a href="#">FAQs</a>
+                        <a href="#">Documents</a>
+                        <a href="#">Claim Forms</a>
+                        <a href="#">Contact</a>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Contact Us</h4>
+                        <p><i class="fas fa-phone"></i> +961 9 225547</p>
+                        <p><i class="fas fa-phone"></i> +961 8 825546 (Zahle)</p>
+                        <p><i class="fas fa-envelope"></i> info@cmsm.org.lb</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 CMSM, Caisse Mutuelle Socio-Médicale. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
